@@ -1,69 +1,75 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&display=swap");
 
 @import "tailwindcss";
 
 @layer base {
 	:root {
-		/* -- Backgrounds -- */
-		--bg-primary:   #080c14;
-		--bg-secondary: #0e1628;
-		--bg-surface:   #141e36;
-		--bg-border:    #1e2a48;
+		/* -- Backgrounds (calidos, frescos, cremosos) -- */
+		--bg-primary:   #FAF7F0;
+		--bg-secondary: #F1EADB;
+		--bg-surface:   #FFFFFF;
+		--bg-border:    #E7DFC9;
 
 		/* -- Text -- */
-		--text-primary:   #f0efe8;
-		--text-secondary: #9ba9c9;
-		--text-muted:     #4d5f85;
+		--text-primary:   #1B2A1F;
+		--text-secondary: #566553;
+		--text-muted:     #8A9388;
 
-		/* -- Brand: Gold MKM -- */
-		--gold-50:  #FDF8E8;
-		--gold-100: #FAF0C8;
-		--gold-200: #F5E39E;
-		--gold-300: #EED06A;
-		--gold-400: #E8BD42;
-		--gold-500: #D4A72C;
-		--gold-600: #C09220;
-		--gold-700: #9C7419;
-		--gold-800: #7D5E1B;
-		--gold-900: #6A4D1A;
-		--gold-950: #3D290B;
+		/* -- Brand: Lima + Mango + Maracuya -- */
+		--lime-50:  #F4FBD8;
+		--lime-100: #E6F6B0;
+		--lime-200: #CFF07A;
+		--lime-300: #B5E14E;
+		--lime-400: #9BD62A;
+		--lime-500: #84CC16;
+		--lime-600: #65A30D;
+		--lime-700: #4D7C0A;
 
-		/* -- Brand: Navy MKM -- */
-		--navy-50:  #EFF4FF;
-		--navy-100: #DAE6FF;
-		--navy-200: #BDD3FF;
-		--navy-300: #90B5FF;
-		--navy-400: #5C8CFF;
-		--navy-500: #3366FF;
-		--navy-600: #1A44E0;
-		--navy-700: #1534B5;
-		--navy-800: #172D93;
-		--navy-900: #192A75;
-		--navy-950: #0E1638;
+		--mango-300: #FDC47A;
+		--mango-400: #FB9D3D;
+		--mango-500: #F97316;
+		--mango-600: #EA580C;
+
+		--passion-400: #E3A93A;
+		--passion-500: #D97706;
 
 		/* -- Semantic tokens -- */
-		--accent:         var(--gold-500);
-		--accent-hover:   var(--gold-600);
-		--accent-muted:   rgba(212, 167, 44, 0.10);
-		--accent-2:       var(--gold-300);
-		--accent-2-muted: rgba(238, 208, 106, 0.08);
+		--accent:         var(--lime-500);
+		--accent-hover:   var(--lime-600);
+		--accent-muted:   rgba(132, 204, 22, 0.12);
+		--accent-2:       var(--mango-500);
+		--accent-2-muted: rgba(249, 115, 22, 0.10);
 
-		--success: var(--gold-400);
+		--accent-glow:   rgba(132, 204, 22, 0.35);
+		--accent-glow-2: rgba(249, 115, 22, 0.18);
+		--accent-glow-3: rgba(250, 204, 21, 0.10);
+
+		--success: #16A34A;
 		--border:  1px solid var(--bg-border);
 
-		/* -- Gradients -- */
-		--gradient-brand: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-300) 100%);
-		--gradient-hero:  linear-gradient(135deg, #080c14 0%, #0e1628 50%, rgba(212,167,44,0.06) 100%);
-		--gradient-card:  linear-gradient(180deg, #141e36 0%, #0e1628 100%);
+		/* -- Gradients (frutales, suaves) -- */
+		--gradient-brand:  linear-gradient(135deg, var(--lime-500) 0%, var(--mango-500) 100%);
+		--gradient-fresh:  linear-gradient(135deg, #D9F99D 0%, #FED7AA 100%);
+		--gradient-hero:   radial-gradient(ellipse 80% 60% at 80% 0%, rgba(252, 211, 77, 0.18) 0%, transparent 60%), radial-gradient(ellipse 70% 50% at 10% 30%, rgba(132, 204, 22, 0.14) 0%, transparent 55%), linear-gradient(180deg, #FAF7F0 0%, #F1EADB 100%);
+		--gradient-card:   linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
+		--gradient-fruit:  linear-gradient(135deg, #84CC16 0%, #FACC15 50%, #F97316 100%);
+		--gradient-tropical: linear-gradient(135deg, #BEF264 0%, #FACC15 50%, #FB923C 100%);
 
 		/* -- Glows -- */
-		--glow-gold:   0 0 40px rgba(212, 167, 44, 0.25);
-		--glow-navy:   0 0 40px rgba(51, 102, 255, 0.20);
+		--glow-accent:   0 0 40px rgba(132, 204, 22, 0.30);
+		--glow-accent-2: 0 0 50px rgba(249, 115, 22, 0.22);
+		--glow-soft:     0 24px 60px -20px rgba(31, 41, 55, 0.10);
 
 		/* -- Typography scale -- */
-		--font-display: 'Montserrat', sans-serif;
+		--font-display: 'Fraunces', 'Montserrat', serif;
 		--font-body:    'Montserrat', sans-serif;
 		--font-mono:    'Montserrat', sans-serif;
+
+		/* -- Radius (mas redondo, mas friendly) -- */
+		--radius-sm: 10px;
+		--radius-md: 14px;
+		--radius-lg: 20px;
+		--radius-xl: 28px;
 	}
 }
 
@@ -79,6 +85,7 @@
 		font-family: var(--font-body);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+		scroll-behavior: smooth;
 	}
 
 	body {
@@ -87,22 +94,32 @@
 		font-family: var(--font-body);
 		margin: 0;
 		padding: 0;
+		background-image:
+			radial-gradient(circle at 12% 8%, rgba(132, 204, 22, 0.06) 0%, transparent 40%),
+			radial-gradient(circle at 88% 30%, rgba(249, 115, 22, 0.05) 0%, transparent 45%);
+		background-attachment: fixed;
 	}
 
 	h1, h2, h3, h4, h5, h6 {
 		font-family: var(--font-display);
 		color: var(--text-primary);
+		letter-spacing: -0.015em;
 	}
 
 	code, pre, .mono {
 		font-family: var(--font-mono);
+	}
+
+	::selection {
+		background: var(--lime-200);
+		color: var(--text-primary);
 	}
 }
 
 @layer utilities {
 	/* Gradients */
 	.text-gradient {
-		background: var(--gradient-brand);
+		background: var(--gradient-fruit);
 		background-size: 200% auto;
 		-webkit-background-clip: text;
 		background-clip: text;
@@ -110,39 +127,124 @@
 		animation: gradientShift 8s ease infinite;
 	}
 
-	.bg-gradient-brand { background: var(--gradient-brand); }
-	.bg-gradient-hero  { background: var(--gradient-hero); }
-	.bg-gradient-card  { background: var(--gradient-card); }
+	.text-gradient-fresh {
+		background: linear-gradient(120deg, var(--lime-600) 0%, var(--mango-500) 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.bg-gradient-brand    { background: var(--gradient-brand); }
+	.bg-gradient-fresh    { background: var(--gradient-fresh); }
+	.bg-gradient-hero     { background: var(--gradient-hero); }
+	.bg-gradient-card     { background: var(--gradient-card); }
+	.bg-gradient-fruit    { background: var(--gradient-fruit); }
+	.bg-gradient-tropical { background: var(--gradient-tropical); }
 
 	/* Glows */
-	.glow-gold   { box-shadow: var(--glow-gold); }
-	.glow-navy   { box-shadow: var(--glow-navy); }
+	.glow-accent   { box-shadow: var(--glow-accent); }
+	.glow-accent-2 { box-shadow: var(--glow-accent-2); }
+	.glow-soft     { box-shadow: var(--glow-soft); }
 
-	/* Glass surface */
+	/* Glass surface (adaptado a fondo claro) */
 	.glass {
 		backdrop-filter: blur(16px);
-		background: rgba(20, 30, 54, 0.8);
+		background: rgba(255, 255, 255, 0.7);
 		border: 1px solid var(--bg-border);
+	}
+
+	.glass-dark {
+		backdrop-filter: blur(16px);
+		background: rgba(27, 42, 31, 0.7);
+		border: 1px solid rgba(27, 42, 31, 0.2);
 	}
 
 	/* Card hover */
 	.card-hover {
-		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		transition: transform 0.35s cubic-bezier(0.17, 0.67, 0.29, 1), box-shadow 0.35s ease;
 	}
 
 	.card-hover:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 20px 40px -12px rgba(212, 167, 44, 0.15);
+		transform: translateY(-4px);
+		box-shadow: 0 24px 50px -18px rgba(31, 41, 55, 0.18);
 	}
 
-	/* Noise texture overlay */
+	/* Soft border ring on hover */
+	.ring-hover {
+		transition: box-shadow 0.25s ease, border-color 0.25s ease;
+	}
+	.ring-hover:hover {
+		border-color: var(--accent);
+		box-shadow: 0 0 0 4px var(--accent-muted);
+	}
+
+	/* Noise texture overlay (sutil) */
 	.noise::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
 		pointer-events: none;
 		z-index: 0;
+	}
+
+	/* Boton principal estilo fruit */
+	.btn-fruit {
+		background: var(--gradient-fruit);
+		color: #1B2A1F;
+		box-shadow: 0 12px 30px -10px rgba(132, 204, 22, 0.45);
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+	.btn-fruit:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 18px 40px -10px rgba(249, 115, 22, 0.45);
+	}
+
+	/* Pill tag (categorias, filtros) */
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.9rem;
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		border: 1px solid var(--bg-border);
+		background: var(--bg-surface);
+		color: var(--text-secondary);
+		transition: all 0.2s ease;
+		cursor: pointer;
+	}
+	.pill:hover {
+		border-color: var(--accent);
+		color: var(--text-primary);
+	}
+	.pill[data-active="true"] {
+		background: var(--text-primary);
+		color: var(--bg-primary);
+		border-color: var(--text-primary);
+	}
+
+	/* Imagenes con marco redondo */
+	.round-img {
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	/* Blobs decorativos */
+	.blob {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(60px);
+		opacity: 0.6;
+		pointer-events: none;
+	}
+
+	/* Reveal animation utilities */
+	.reveal {
+		opacity: 0;
+		transform: translateY(24px);
 	}
 
 	/* Keyframes */
@@ -153,18 +255,45 @@
 
 	@keyframes float {
 		0%, 100% { transform: translateY(0); }
-		50% { transform: translateY(-10px); }
+		50% { transform: translateY(-12px); }
 	}
 
-	@keyframes pulseGlow {
-		0%, 100% { filter: drop-shadow(0 0 8px rgba(212, 167, 44, 0.4)); }
-		50% { filter: drop-shadow(0 0 16px rgba(238, 208, 106, 0.6)); }
+	@keyframes floatSlow {
+		0%, 100% { transform: translateY(0) rotate(0deg); }
+		50% { transform: translateY(-20px) rotate(8deg); }
 	}
 
 	@keyframes spin {
 		to { transform: rotate(360deg); }
 	}
 
-	.animate-float { animation: float 6s ease-in-out infinite; }
-	.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+	@keyframes pulseGlow {
+		0%, 100% { box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.35); }
+		50% { box-shadow: 0 0 0 12px rgba(132, 204, 22, 0); }
+	}
+
+	@keyframes slideUp {
+		from { opacity: 0; transform: translateY(20px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	@keyframes shimmer {
+		0% { background-position: -200% 0; }
+		100% { background-position: 200% 0; }
+	}
+
+	.animate-float       { animation: float 6s ease-in-out infinite; }
+	.animate-float-slow  { animation: floatSlow 9s ease-in-out infinite; }
+	.animate-pulse-glow  { animation: pulseGlow 2.4s ease-in-out infinite; }
+	.animate-slide-up    { animation: slideUp 0.5s ease-out both; }
+	.animate-spin        { animation: spin 1s linear infinite; }
 }
+
+/* Scrollbar suave (webkit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+	background: var(--bg-border);
+	border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }

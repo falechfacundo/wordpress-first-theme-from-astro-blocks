@@ -26,4 +26,15 @@ yarn.lock
 
 # jetbrains setting folder
 .idea/
+
+# vercel
 .vercel
+
+# wp-env
+.wp-env.json
+
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

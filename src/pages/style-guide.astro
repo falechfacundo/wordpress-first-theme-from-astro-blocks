@@ -1,0 +1,135 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Button from '@components/ui/Button.astro';
+import Badge from '@components/ui/Badge.astro';
+import Card from '@components/ui/Card.astro';
+import { defaultTheme } from '@themes/index';
+const t = defaultTheme;
+---
+
+<BaseLayout title="Style Guide" theme={t}>
+  <main style="padding: 2rem 0 6rem">
+    <Container>
+      <header style="margin-bottom: 3rem">
+        <Badge variant="accent">Design System</Badge>
+        <h1 style="margin: 0.5rem 0 0.25rem; font-size: clamp(2rem,4vw,2.5rem)">Style Guide</h1>
+        <a href="/" style="color: var(--text-muted); font-size: 0.82rem">Volver al inicio</a>
+      </header>
+
+      <!-- Colors -->
+      <section style="margin-bottom: 3rem">
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; margin-top: 0">Colores</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem">
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--bg-primary)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">bg-primary</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#080c14</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--bg-secondary)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">bg-secondary</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#0e1628</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--bg-surface)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">bg-surface</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#141e36</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--bg-border)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">bg-border</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#1e2a48</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--text-primary)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">text-primary</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#f0efe8</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--text-secondary)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">text-secondary</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#9ba9c9</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--text-muted)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">text-muted</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#4d5f85</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--accent)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">accent</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#6366F1</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--accent-hover)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">accent-hover</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#4F46E5</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--accent-muted)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">accent-muted</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">rgba(99,102,241,0.10)</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--accent-2)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">accent-2</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#818CF8</div></div>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--bg-border)">
+            <div style="height: 80px; background: var(--success)"></div>
+            <div style="padding: 0.5rem"><div style="font-size: 0.75rem; font-weight: 600">success</div><div style="font-size: 0.65rem; color: var(--text-muted); font-family: monospace">#818CF8</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section style="margin-bottom: 3rem">
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; margin-top: 0">Tipografia</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem">
+          <div>
+            <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em">Display</div>
+            <div style="font-family: var(--font-display); font-size: 3rem; line-height: 1.1; font-weight: 700">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+            <div style="font-family: var(--font-display); font-size: 2rem; line-height: 1.2; font-weight: 400">abcdefghijklmnopqrstuvwxyz</div>
+          </div>
+          <div>
+            <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em">Body</div>
+            <p style="font-family: var(--font-body); font-size: 1rem; line-height: 1.7; max-width: 40rem; margin: 0">Texto de ejemplo en cuerpo. Disenado para ser legible y comodo en pantalla.</p>
+          </div>
+          <div>
+            <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em">Mono</div>
+            <code style="font-family: var(--font-mono); font-size: 0.85rem; background: var(--bg-surface); padding: 0.75rem 1rem; border-radius: var(--radius-sm); display: inline-block">const theme = new Theme({})</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Components -->
+      <section style="margin-bottom: 3rem">
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; margin-top: 0">Componentes</h2>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">Button</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem">
+          <Button>Primary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="outline">Outline</Button>
+          <Button href="#">Link</Button>
+        </div>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">Badge</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem">
+          <Badge>Default</Badge>
+          <Badge variant="accent">Accent</Badge>
+          <Badge variant="success">Success</Badge>
+        </div>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">Card</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem">
+          <Card variant="surface"><div style="padding: 1.5rem"><h4 style="margin: 0 0 0.5rem">Surface</h4><p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0">Fondo surface</p></div></Card>
+          <Card variant="glass"><div style="padding: 1.5rem"><h4 style="margin: 0 0 0.5rem">Glass</h4><p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0">Efecto glass</p></div></Card>
+          <Card variant="bordered"><div style="padding: 1.5rem"><h4 style="margin: 0 0 0.5rem">Bordered</h4><p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0">Con borde</p></div></Card>
+        </div>
+      </section>
+
+      <!-- Utilities -->
+      <section>
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; margin-top: 0">Utilidades</h2>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">text-gradient</h3>
+        <p class="text-gradient" style="font-size: 2rem; font-weight: 700; margin: 0 0 1.5rem">Texto con gradiente animado</p>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">glass</h3>
+        <div class="glass" style="padding: 1rem 1.5rem; border-radius: var(--radius-md); max-width: 20rem; margin-bottom: 1.5rem"><p style="margin: 0; font-size: 0.85rem">Efecto glass con blur y transparencia</p></div>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.75rem">glow-accent</h3>
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem">
+          <div class="glow-accent" style="width: 80px; height: 80px; border-radius: var(--radius-md); background: var(--accent)"></div>
+          <div style="width: 80px; height: 80px; border-radius: var(--radius-md); background: var(--accent)"></div>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted)">Primero con glow, segundo sin glow (comparacion)</p>
+      </section>
+    </Container>
+  </main>
+</BaseLayout>

@@ -1,75 +1,38 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { defaultTheme } from '@themes/index';
+import CartIsland from '@components/react/CartIsland';
 import Navbar from '@components/react/Navbar';
-import Footer from '@components/react/Footer';
 import Hero from '@blocks/Hero.astro';
-import Process from '@blocks/Process.astro';
-import Deliverables from '@blocks/Deliverables.astro';
-import Communication from '@blocks/Communication.astro';
-import Booking from '@blocks/Booking.astro';
-import FAQ from '@blocks/FAQ.astro';
+import Benefits from '@blocks/Benefits.astro';
+import Menu from '@blocks/Menu.astro';
+import HowItWorks from '@blocks/HowItWorks.astro';
+import Testimonials from '@blocks/Testimonials.astro';
+import Instagram from '@blocks/Instagram.astro';
 import CTAFinal from '@blocks/CTAFinal.astro';
+import Footer from '@components/react/Footer';
+import { SITE } from '@config/site';
 
-import { parseParams } from '@lib/params';
-import { SERVICES } from '@config/services';
-
-const params = parseParams(Astro.url);
-const service = SERVICES[params.service];
+const t = defaultTheme;
 ---
 
-<BaseLayout params={params} service={service}>
-	<Navbar client:load />
-	<Hero params={params} service={service} />
+<BaseLayout
+  title={SITE.tagline}
+  description={SITE.description}
+  theme={t}
+>
+  <Navbar client:load />
 
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
+  <main>
+    <Hero />
+    <Benefits />
+    <Menu />
+    <HowItWorks />
+    <Testimonials />
+    <Instagram />
+    <CTAFinal />
+  </main>
 
-	<Process />
-
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
-
-	<Deliverables service={service} />
-
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
-
-	<Communication />
-
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
-
-	<Booking />
-
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
-
-	<FAQ service={service} />
-
-<!-- <div class="section-divider">
-		<img src="/logo-cara-blanco.svg" alt="" width="40" />
-	</div> -->
-
-	<CTAFinal params={params} service={service} />
-
-	<Footer client:visible />
+  <Footer client:visible />
+  <CartIsland client:load />
 </BaseLayout>
-
-<style>
-	.section-divider {
-		display: flex;
-		justify-content: center;
-		padding: 1.5rem 0;
-		pointer-events: none;
-	}
-
-	.section-divider img {
-		display: block;
-		opacity: 0.35;
-	}
-</style>
