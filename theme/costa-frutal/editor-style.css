@@ -1,0 +1,85 @@
+:root {
+  --cf-bg-primary:   #FAF7F0;
+  --cf-bg-secondary: #F1EADB;
+  --cf-bg-surface:   #FFFFFF;
+  --cf-bg-border:    #E7DFC9;
+  --cf-text:         #2D2A24;
+  --cf-text-muted:   #8C8578;
+  --cf-text-inverse: #FFFFFF;
+  --cf-lime:         #84CC16;
+  --cf-lime-bg:      #D9F99D;
+  --cf-mango:        #F59E0B;
+  --cf-mango-bg:     #FED7AA;
+  --cf-passion:      #EC4899;
+  --cf-passion-bg:   #F9A8D4;
+  --cf-berry:        #8B5CF6;
+  --cf-berry-bg:     #C4B5FD;
+  --cf-mint:         #10B981;
+  --cf-mint-bg:      #A7F3D0;
+  --cf-cream:        #D4A574;
+  --cf-cream-bg:     #FDE68A;
+  --cf-font-display: 'Fraunces', Georgia, serif;
+  --cf-font-body:    'Montserrat', system-ui, sans-serif;
+  --cf-radius:       12px;
+  --cf-radius-sm:    8px;
+}
+
+body {
+  font-family: var(--cf-font-body);
+  background: var(--cf-bg-primary);
+  color: var(--cf-text);
+}
+
+.editor-styles-wrapper {
+  background: var(--cf-bg-primary);
+}
+
+.editor-styles-wrapper .wp-block {
+  max-width: 1200px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+  max-width: 1400px;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+  font-family: var(--cf-font-display);
+}
+
+.editor-styles-wrapper .cf-text-gradient-fresh {
+  background: linear-gradient(135deg, var(--cf-lime), var(--cf-mango));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.editor-styles-wrapper .wp-block-cover {
+  border-radius: var(--cf-radius);
+}
+
+.editor-styles-wrapper .wp-block-columns {
+  gap: 1.5rem;
+}
+
+.editor-styles-wrapper .wp-block-button__link {
+  font-family: var(--cf-font-body);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  text-decoration: none;
+}
+
+.editor-styles-wrapper .is-style-fruit .wp-block-button__link {
+  background: linear-gradient(135deg, var(--cf-lime), var(--cf-mango));
+  color: var(--cf-text-inverse);
+  border: none;
+}
+
+.editor-styles-wrapper .is-style-outline .wp-block-button__link {
+  background: transparent;
+  border: 2px solid var(--cf-lime);
+  color: var(--cf-text);
+}

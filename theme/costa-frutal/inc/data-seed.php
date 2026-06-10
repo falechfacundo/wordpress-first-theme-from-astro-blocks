@@ -333,4 +333,55 @@ function cf_seed_data( $force = false ) {
 
 	update_option( 'cf_seeded', time() );
 }
+
+/**
+ * Crear la página "Inicio" con el bloque patrón de la homepage
+ * y asignarla como Front Page estática.
+ *
+ * Se ejecuta antes que cf_seed_data (priority 5 vs 10)
+ * para que la página exista cuando se renderice el front-end.
+ */
+function cf_create_homepage_page() {
+	// No recrear si ya existe una página con slug "inicio".
+	$existing = get_page_by_path( 'inicio', OBJECT, 'page' );
+	if ( $existing ) {
+		if ( (int) get_option( 'page_on_front' ) !== $existing->ID ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $existing->ID );
+		}
+		return;
+	}
+
+	$pattern_file = CF_DIR . 'patterns/homepage-costa-frutal.php';
+	if ( ! file_exists( $pattern_file ) ) {
+		return;
+	}
+
+	$raw = file_get_contents( $pattern_file );
+
+	// Extraer el contenido de bloques Gutenberg (después del cierre PHP).
+	if ( ! preg_match( '/\?>\s*(.*)$/s', $raw, $matches ) ) {
+		return;
+	}
+	$block_content = trim( $matches[1] );
+	if ( ! $block_content ) {
+		return;
+	}
+
+	$page_id = wp_insert_post( array(
+		'post_type'    => 'page',
+		'post_title'   => __( 'Inicio', 'costa-frutal' ),
+		'post_name'    => 'inicio',
+		'post_content' => $block_content,
+		'post_status'  => 'publish',
+		'post_author'  => 1,
+	) );
+
+	if ( $page_id && ! is_wp_error( $page_id ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $page_id );
+	}
+}
+add_action( 'after_switch_theme', 'cf_create_homepage_page', 5 );
+
 add_action( 'after_switch_theme', 'cf_seed_data' );

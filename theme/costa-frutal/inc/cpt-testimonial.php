@@ -20,9 +20,10 @@ function cf_register_cpt_testimonial() {
 	register_post_type( 'testimonio', array(
 		'labels'             => $labels,
 		'public'             => false,
+		'publicly_queryable' => true,
 		'show_ui'            => true,
 		'show_in_menu'       => true,
-		'show_in_rest'       => false,
+		'show_in_rest'       => true,
 		'menu_position'      => 21,
 		'menu_icon'          => 'dashicons-format-quote',
 		'supports'           => array( 'title', 'editor', 'thumbnail' ),
@@ -93,3 +94,28 @@ function cf_testimonial_save( $post_id ) {
 	}
 }
 add_action( 'save_post_testimonio', 'cf_testimonial_save' );
+
+/**
+ * Incluir testimonio en el Query Loop block.
+ */
+function cf_testimonio_query_loop_post_types( $post_types ) {
+	$post_types[] = 'testimonio';
+	return $post_types;
+}
+add_filter( 'block_core_query_loop_post_types', 'cf_testimonio_query_loop_post_types' );
+
+/**
+ * Registrar meta en REST API para que Query Loop pueda acceder.
+ */
+function cf_testimonio_register_rest_meta() {
+	$meta_fields = array( '_cf_rating', '_cf_location', '_cf_avatar' );
+	foreach ( $meta_fields as $key ) {
+		register_post_meta( 'testimonio', $key, array(
+			'show_in_rest' => true,
+			'single'       => true,
+			'type'         => 'string',
+			'auth_callback' => '__return_true',
+		) );
+	}
+}
+add_action( 'init', 'cf_testimonio_register_rest_meta' );

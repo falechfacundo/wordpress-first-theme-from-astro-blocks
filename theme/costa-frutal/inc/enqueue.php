@@ -25,6 +25,9 @@ function cf_enqueue_assets() {
 		file_exists( $css_path ) ? filemtime( $css_path ) : CF_VERSION
 	);
 
+	// Editor styles.
+	add_editor_style( 'editor-style.css' );
+
 	// Scripts (con filemtime para cache busting).
 	$theme_dir = get_template_directory();
 	$js_files = array('nav', 'menu', 'cart', 'carousel', 'reveal');
@@ -37,6 +40,19 @@ function cf_enqueue_assets() {
 			file_exists( $js_path ) ? filemtime( $js_path ) : CF_VERSION,
 			true
 		);
+	}
+
+	// Pasar datos de productos al menú JS (para interacción con bloques WC).
+	if ( class_exists( 'WooCommerce' ) ) {
+		$all_products = wc_get_products( array( 'limit' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+		$product_data = array();
+		foreach ( $all_products as $p ) {
+			$pd = cf_get_product_data( $p );
+			if ( $pd ) {
+				$product_data[ $p->get_id() ] = $pd;
+			}
+		}
+		wp_localize_script( 'cf-menu', 'CF_PRODUCTS', $product_data );
 	}
 
 	// Localize: pasar WA + textos al JS.

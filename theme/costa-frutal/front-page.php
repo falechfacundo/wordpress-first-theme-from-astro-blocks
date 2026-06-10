@@ -1,26 +1,21 @@
 <?php
 /**
- * Front page (one-page) — Costa Frutal.
+ * Front page — Costa Frutal.
+ *
+ * Renderiza el contenido de la página estática asignada como Front Page,
+ * permitiendo que el cliente edite toda la homepage con bloques nativos
+ * de WordPress (Gutenberg).
  *
  * @package CostaFrutal
  */
 
 get_header();
-?>
 
-<?php get_template_part( 'template-parts/section', 'hero' ); ?>
+if ( have_posts() ) :
+	while ( have_posts() ) :
+		the_post();
+		the_content();
+	endwhile;
+endif;
 
-<?php get_template_part( 'template-parts/section', 'beneficios' ); ?>
-
-<?php get_template_part( 'template-parts/section', 'menu' ); ?>
-
-<?php get_template_part( 'template-parts/section', 'how' ); ?>
-
-<?php get_template_part( 'template-parts/section', 'testimonios' ); ?>
-
-<?php get_template_part( 'template-parts/section', 'instagram' ); ?>
-
-<?php get_template_part( 'template-parts/section', 'cta' ); ?>
-
-<?php
 get_footer();

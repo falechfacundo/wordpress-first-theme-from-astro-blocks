@@ -68,88 +68,12 @@ function cf_customizer_register( $wp_customize ) {
 	) );
 
 	/* ============================================================
-	   Sección: Hero
-	   ============================================================ */
-	$wp_customize->add_section( 'cf_section_hero', array(
-		'title'    => __( 'Hero', 'costa-frutal' ),
-		'priority' => 20,
-		'panel'    => 'cf_panel',
-	) );
-
-	$fields_hero = array(
-		'cf_hero_eyebrow'   => array( 'label' => __( 'Eyebrow (pildora superior)', 'costa-frutal' ), 'default' => 'Recién hechos · Delivery en Costa de Oro' ),
-		'cf_hero_title'     => array( 'label' => __( 'Título principal', 'costa-frutal' ), 'default' => 'Jugos naturales, batidos y postres frescos a tu puerta' ),
-		'cf_hero_lead'      => array( 'label' => __( 'Subtítulo', 'costa-frutal' ), 'default' => 'Jugos naturales, batidos y postres frescos directo a tu puerta. Ingredientes seleccionados, sabores reales y entrega rápida en Costa de Oro, Uruguay.' ),
-		'cf_hero_stars_text'=> array( 'label' => __( 'Texto de estrellas', 'costa-frutal' ), 'default' => '4.9 · +500 pedidos' ),
-	);
-	foreach ( $fields_hero as $id => $data ) {
-		$wp_customize->add_setting( $id, array(
-			'default'           => $data['default'],
-			'sanitize_callback' => 'sanitize_text_field',
-		) );
-		$type = str_contains( $id, 'lead' ) ? 'textarea' : 'text';
-		$wp_customize->add_control( $id, array(
-			'label'   => $data['label'],
-			'section' => 'cf_section_hero',
-			'type'    => $type,
-		) );
-	}
-
-	/* ============================================================
-	   Sección: Instagram (8 posts)
-	   ============================================================ */
-	$wp_customize->add_section( 'cf_section_instagram', array(
-		'title'    => __( 'Instagram (mosaico)', 'costa-frutal' ),
-		'priority' => 30,
-		'panel'    => 'cf_panel',
-	) );
-
-	for ( $i = 1; $i <= 8; $i++ ) {
-		$base = "cf_ig_post_{$i}";
-		$wp_customize->add_setting( "{$base}_emoji", array(
-			'default'           => '',
-			'sanitize_callback' => 'sanitize_text_field',
-		) );
-		$wp_customize->add_control( "{$base}_emoji", array(
-			'label'   => sprintf( __( 'Post #%d — Emoji', 'costa-frutal' ), $i ),
-			'section' => 'cf_section_instagram',
-			'type'    => 'text',
-		) );
-		$wp_customize->add_setting( "{$base}_caption", array(
-			'default'           => '',
-			'sanitize_callback' => 'sanitize_textarea_field',
-		) );
-		$wp_customize->add_control( "{$base}_caption", array(
-			'label'   => sprintf( __( 'Post #%d — Caption', 'costa-frutal' ), $i ),
-			'section' => 'cf_section_instagram',
-			'type'    => 'textarea',
-		) );
-		$wp_customize->add_setting( "{$base}_tone", array(
-			'default'           => 'lime',
-			'sanitize_callback' => 'sanitize_text_field',
-		) );
-		$wp_customize->add_control( "{$base}_tone", array(
-			'label'   => sprintf( __( 'Post #%d — Tono (lime/mango/passion/berry/mint/cream)', 'costa-frutal' ), $i ),
-			'section' => 'cf_section_instagram',
-			'type'    => 'select',
-			'choices' => array(
-				'lime'    => 'Lime',
-				'mango'   => 'Mango',
-				'passion' => 'Passion',
-				'berry'   => 'Berry',
-				'mint'    => 'Mint',
-				'cream'   => 'Cream',
-			),
-		) );
-	}
-
-	/* ============================================================
 	   Sección: Seed
 	   ============================================================ */
 	$wp_customize->add_section( 'cf_section_seed', array(
 		'title'       => __( 'Carga inicial de datos', 'costa-frutal' ),
 		'description' => __( 'Importa los 33 productos y 6 testimonios por defecto.', 'costa-frutal' ),
-		'priority'    => 40,
+		'priority'    => 20,
 		'panel'       => 'cf_panel',
 	) );
 

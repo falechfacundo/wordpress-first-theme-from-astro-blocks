@@ -3,15 +3,15 @@ Theme Name: Costa Frutal
 Theme URI: https://costafrutal.com.uy
 Author: Costa Frutal
 Author URI: https://costafrutal.com.uy
-Description: Theme clásico de WordPress para Costa Frutal — jugos naturales, batidos, helados y postres frescos en Costa de Oro, Uruguay. One-page con menú, carrito lateral y pedido directo por WhatsApp. WooCommerce-compatible (productos sin precios, flujo de pedido por WhatsApp).
-Version: 1.0.0
+Description: Theme de WordPress para Costa Frutal — jugos naturales, batidos, helados y postres frescos en Costa de Oro, Uruguay. La homepage se edita visualmente con bloques nativos de WordPress (Gutenberg). Menú con carrito lateral y pedido directo por WhatsApp. WooCommerce-compatible (productos sin precios, flujo de pedido por WhatsApp).
+Version: 2.0.0
 Requires at least: 6.0
-Tested up to: 6.5
+Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: costa-frutal
-Tags: one-column, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, woocommerce
+Tags: one-column, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, woocommerce, block-styles, editor-style, full-site-editing
 */
 
 /* ============================================================
@@ -1612,6 +1612,68 @@ p { margin: 0 0 1em; }
 .woocommerce .checkout-button { display: none !important; }
 
 /* ============================================================
+   WOOCOMMERCE BLOCKS OVERRIDES
+   Ocultar precios/add-to-cart, estilo integrado con el theme
+   ============================================================ */
+
+.wc-block-grid__product-price,
+.wc-block-grid__product-add-to-cart { display: none !important; }
+
+.wc-block-grid__products {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.wc-block-grid__product {
+  background: var(--cf-bg-surface);
+  border: 1px solid var(--cf-bg-border);
+  border-radius: var(--cf-radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.wc-block-grid__product:hover {
+  transform: translateY(-3px);
+  border-color: var(--cf-lime);
+  box-shadow: 0 20px 40px -16px rgba(31, 41, 55, 0.14);
+}
+
+.wc-block-grid__product-image {
+  margin: 0;
+  border-radius: var(--cf-radius-sm);
+  overflow: hidden;
+}
+
+.wc-block-grid__product-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--cf-radius-sm);
+}
+
+.wc-block-grid__product-title {
+  font-family: var(--cf-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  color: var(--cf-text);
+  line-height: 1.3;
+}
+
+/* ============================================================
    WP CORE / PLUGINS OVERRIDES
    ============================================================ */
 
@@ -1630,6 +1692,268 @@ p { margin: 0 0 1em; }
 .sticky { }
 .gallery-caption { color: var(--cf-text-muted); font-size: 0.85rem; }
 .bypostauthor { display: block; }
+
+/* ============================================================
+   HOMEPAGE BLOCK PATTERN
+   Estilos para los bloques Gutenberg usados en el patrón de la
+   homepage. Usan las variables del Design System.
+   ============================================================ */
+
+/* ---- Hero Block ---- */
+.wp-block-cover.cf-hero-block {
+  background: var(--cf-gradient-hero) !important;
+  min-height: 100vh;
+}
+.wp-block-cover.cf-hero-block .wp-block-cover__background {
+  opacity: 0.5 !important;
+}
+.wp-block-cover.cf-hero-block .wp-block-cover__inner-container {
+  max-width: var(--cf-container);
+  margin: 0 auto;
+}
+.wp-block-cover.cf-hero-block .wp-block-heading {
+  font-size: clamp(2.4rem, 6.5vw, 5rem) !important;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--cf-text-primary);
+}
+.wp-block-cover.cf-hero-block .has-contrast-color {
+  color: var(--cf-text-secondary) !important;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- Button overrides ---- */
+.cf-hero-block .wp-block-buttons,
+.cf-cta-block .wp-block-buttons {
+  gap: 0.75rem;
+}
+.cf-hero-block .wp-block-button__link,
+.cf-cta-block .wp-block-button__link {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  padding: 0.85rem 1.4rem !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.cf-hero-block .has-lime-background-color,
+.cf-cta-block .has-lime-background-color {
+  background: var(--cf-gradient-brand) !important;
+  color: var(--cf-text-primary) !important;
+  box-shadow: 0 8px 24px -8px rgba(132, 204, 22, 0.5);
+}
+.cf-hero-block .has-lime-background-color:hover,
+.cf-cta-block .has-lime-background-color:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px rgba(132, 204, 22, 0.65);
+}
+.cf-hero-block .is-style-outline .wp-block-button__link,
+.cf-cta-block .is-style-outline .wp-block-button__link {
+  background: rgba(255, 255, 255, 0.55) !important;
+  color: var(--cf-text-primary) !important;
+  border: 1px solid var(--cf-bg-border) !important;
+  backdrop-filter: blur(6px);
+}
+.cf-hero-block .is-style-outline .wp-block-button__link:hover,
+.cf-cta-block .is-style-outline .wp-block-button__link:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: var(--cf-accent) !important;
+}
+
+/* ---- Benefits Block ---- */
+.cf-benefits-block .wp-block-heading,
+.cf-steps-block .wp-block-heading {
+  text-align: center;
+}
+.cf-benefits-block .wp-block-columns,
+.cf-steps-block .wp-block-columns {
+  gap: 1.5rem !important;
+  max-width: var(--cf-container);
+  margin-left: auto;
+  margin-right: auto;
+}
+.cf-benefits-block .wp-block-column,
+.cf-steps-block .wp-block-column {
+  background: var(--cf-bg-surface);
+  border: 1px solid var(--cf-bg-border);
+  border-radius: var(--cf-radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.17, 0.67, 0.29, 1), box-shadow 0.35s ease;
+}
+.cf-benefits-block .wp-block-column:hover,
+.cf-steps-block .wp-block-column:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -18px rgba(31, 41, 55, 0.18);
+}
+.cf-benefits-block .wp-block-column h3,
+.cf-steps-block .wp-block-column h3 {
+  font-size: 1.1rem !important;
+  margin: 0 0 0.4rem;
+}
+.cf-benefits-block .wp-block-column p,
+.cf-steps-block .wp-block-column p {
+  color: var(--cf-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Steps Block ---- */
+.cf-steps-block .wp-block-column h3 {
+  font-size: 1.05rem !important;
+}
+.cf-steps-block .wp-block-column p {
+  font-size: 0.9rem;
+}
+
+/* ---- Menu Block ---- */
+.cf-menu-block .wp-block-woocommerce-product-query {
+  max-width: var(--cf-container);
+  margin-left: auto;
+  margin-right: auto;
+}
+.cf-menu-block .wc-block-grid__product {
+  background: var(--cf-bg-surface);
+  border: 1px solid var(--cf-bg-border);
+  border-radius: var(--cf-radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.cf-menu-block .wc-block-grid__product:hover {
+  transform: translateY(-3px);
+  border-color: var(--cf-accent);
+  box-shadow: 0 20px 40px -16px rgba(31, 41, 55, 0.14);
+}
+.cf-menu-block .wc-block-grid__product-image {
+  margin: 0;
+  border-radius: var(--cf-radius-sm);
+  overflow: hidden;
+}
+.cf-menu-block .wc-block-grid__product-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--cf-radius-sm);
+}
+.cf-menu-block .wc-block-grid__product-title {
+  font-family: var(--cf-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  color: var(--cf-text-primary);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---- Testimonials Block ---- */
+.cf-testimonials-block .wp-block-query {
+  max-width: var(--cf-container);
+  margin-left: auto;
+  margin-right: auto;
+}
+.cf-testimonials-block .wp-block-post-template {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.cf-testimonials-block .wp-block-post-template > li {
+  background: var(--cf-bg-surface);
+  border: 1px solid var(--cf-bg-border);
+  border-radius: var(--cf-radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.cf-testimonials-block .wp-block-post-template > li:hover {
+  transform: translateY(-3px);
+}
+.cf-testimonials-block .wp-block-post-title {
+  font-family: var(--cf-font-display);
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--cf-text-primary);
+}
+.cf-testimonials-block .wp-block-post-excerpt {
+  color: var(--cf-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.cf-testimonials-block .wp-block-post-excerpt p {
+  margin: 0;
+}
+
+/* ---- Instagram Block ---- */
+.cf-instagram-block .wp-block-gallery {
+  max-width: var(--cf-container);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- CTA Block ---- */
+.wp-block-cover.cf-cta-block {
+  background: var(--cf-gradient-hero) !important;
+}
+.wp-block-cover.cf-cta-block .wp-block-cover__background {
+  opacity: 0.4 !important;
+}
+.wp-block-cover.cf-cta-block .wp-block-cover__inner-container {
+  max-width: var(--cf-container);
+  margin: 0 auto;
+}
+.cf-cta-block .wp-block-heading {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+.cf-cta-block .has-text-align-center {
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--cf-text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ---- Grayscale SVG icons in buttons ---- */
+.wp-block-button__link svg,
+.wp-element-button svg {
+  filter: none;
+}
+
+/* ---- Ensure all pattern text uses theme colors ---- */
+.wp-block-group h2.wp-block-heading {
+  color: var(--cf-text-primary);
+}
+.wp-block-group p.has-text-align-center {
+  color: var(--cf-text-secondary);
+}
+
+/* ---- Cards with secondary bg have enough contrast ---- */
+.has-secondary-background-color {
+  background-color: var(--cf-bg-secondary) !important;
+}
+
+/* ---- Reveal animation for pattern blocks ---- */
+.cf-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.cf-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ============================================================
    RESPONSIVE

@@ -32,6 +32,34 @@ function cf_setup() {
 	add_theme_support( 'customize-selective-refresh-widgets' );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support( 'wp-block-styles' );
+
+	// Registrar fuente Fraunces en el editor de bloques.
+	add_theme_support( 'editor-font-sizes', array(
+		array( 'name' => __( 'Pequeño', 'costa-frutal' ), 'size' => 14, 'slug' => 'small' ),
+		array( 'name' => __( 'Mediano', 'costa-frutal' ), 'size' => 18, 'slug' => 'medium' ),
+		array( 'name' => __( 'Grande', 'costa-frutal' ),  'size' => 24, 'slug' => 'large' ),
+		array( 'name' => __( 'Muy grande', 'costa-frutal' ), 'size' => 32, 'slug' => 'xlarge' ),
+	) );
+
+	// Paleta de colores para el editor de bloques.
+	add_theme_support( 'editor-color-palette', array(
+		array( 'name' => __( 'Fondo principal', 'costa-frutal' ), 'slug' => 'primary-bg',   'color' => '#FAF7F0' ),
+		array( 'name' => __( 'Fondo secundario', 'costa-frutal' ), 'slug' => 'secondary',   'color' => '#F1EADB' ),
+		array( 'name' => __( 'Lima', 'costa-frutal' ),             'slug' => 'lime',        'color' => '#84CC16' ),
+		array( 'name' => __( 'Mango', 'costa-frutal' ),            'slug' => 'mango',       'color' => '#F59E0B' ),
+		array( 'name' => __( 'Maracuyá', 'costa-frutal' ),         'slug' => 'passion',     'color' => '#EC4899' ),
+		array( 'name' => __( 'Baya', 'costa-frutal' ),             'slug' => 'berry',       'color' => '#8B5CF6' ),
+		array( 'name' => __( 'Menta', 'costa-frutal' ),            'slug' => 'mint',        'color' => '#10B981' ),
+		array( 'name' => __( 'Crema', 'costa-frutal' ),            'slug' => 'cream',       'color' => '#D4A574' ),
+	) );
+
+	// Gradientes para el editor de bloques.
+	add_theme_support( 'editor-gradient-presets', array(
+		array( 'name' => __( 'Frutal', 'costa-frutal' ),          'gradient' => 'linear-gradient(135deg, #84CC16, #F59E0B)', 'slug' => 'fruit' ),
+		array( 'name' => __( 'Lima a Mango', 'costa-frutal' ),    'gradient' => 'linear-gradient(135deg, #D9F99D, #FED7AA)', 'slug' => 'lime-mango' ),
+	) );
 
 	add_image_size( 'cf-product', 480, 480, true );
 	add_image_size( 'cf-ig', 360, 360, true );
